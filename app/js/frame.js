@@ -12,7 +12,7 @@ const page = ({ tag, values, stylecheat, dark }) => `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <base href="${ORIGIN}/" />
-  ${stylecheat ? '<link rel="stylesheet" href="/css/stylecheat.css" />' : ''}
+  ${stylecheat ? '<link rel="stylesheet" href="/modules/stylechea-t/dist/stylecheat.css" />' : ''}
   <style>
     html { height: 100%; display: grid; align-content: center; }
     body { margin: 0; padding: 8vw; display: grid; place-items: center; background: none; }
