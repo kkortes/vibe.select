@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "wrangler dev --port 1337",
     "migrate": "wrangler d1 migrations apply vibe-select --local",
-    "seed": "bun seed.js"
+    "seed": "bun seed.js",
+    "postinstall": "f=\"$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../../ape-egg/link.js\"; [ ! -f \"$f\" ] || bun \"$f\""
   },
   "dependencies": {
     "@ape-egg/async-await-websockets": "^3.9.0"

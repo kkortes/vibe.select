@@ -8,7 +8,8 @@
     "compile": "bunx vibe compile",
     "compile:watch": "bunx vibe compile --watch",
     "test": "bun test",
-    "fade": "bun scripts/fade.js"
+    "fade": "bun scripts/fade.js",
+    "postinstall": "f=\"$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)/../../ape-egg/link.js\"; [ ! -f \"$f\" ] || bun \"$f\""
   },
   "dependencies": {
     "@ape-egg/async-await-websockets": "^3.9.0",

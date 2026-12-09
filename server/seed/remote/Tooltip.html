@@ -32,14 +32,24 @@
 
   const isOptions = (value) => value && !(value instanceof Element) && !('x' in value) && !('clientX' in value);
 
-  const show = (anchor, { direction = 'none', lock, persist }) => {
+  const source = () =>
+    `data:text/html;charset=utf-8,${encodeURIComponent(root().querySelector(':scope > slot').innerHTML)}`;
+
+  const mountDesign = (main) => {
+    const design = document.createElement('component');
+    design.setAttribute('src', source());
+    Object.keys($[id].tooltip.props).forEach((key) => design.setAttribute(key, `@[$.${id}.tooltip.props.${key}]`));
+    main.append(design);
+  };
+
+  const show = (anchor, { direction = 'none', lock, persist, props = {} }) => {
     const target = anchorPoint(anchor, direction);
     const follow = !lock && anchor?.clientX !== undefined;
 
     $[id].tooltip = {
       x: follow ? anchor.clientX : target.x,
       y: follow ? anchor.clientY : target.y,
-      design: root().querySelector(':scope > slot > *').outerHTML,
+      props,
       direction,
       lock: !!lock,
     };
@@ -60,11 +70,8 @@
 
   window.showTooltip = (first, second) => {
     const [given, options = {}] = isOptions(first) ? [undefined, first] : [first, second];
-    const owner = options.from
-      ? tooltips.get(options.from.querySelector('tooltip-root').dataset.instance)
-      : tooltips.values().next().value;
     window.hideTooltip();
-    owner.show(given ?? window.event?.currentTarget, options);
+    tooltips.values().next().value.show(given ?? window.event?.currentTarget, options);
   };
 
   window.hideTooltip = () => tooltips.forEach((tooltip) => tooltip.hide());
@@ -138,6 +145,7 @@
       resize.disconnect();
       observed = body();
       observed && resize.observe(observed);
+      observed && mountDesign(observed.querySelector('tooltip-main'));
     }
     position();
   };
@@ -158,18 +166,18 @@
 </script>
 
 <tooltip-root data-instance="@[this.instance]">
-  <slot></slot>
+  <slot vibe-dehydrate></slot>
   <!-- if this.tooltip -->
   <tooltip-layer>
     <tooltip>
-      <tooltip-main>@[$.unsafe(this.tooltip.design)]</tooltip-main>
+      <tooltip-main></tooltip-main>
     </tooltip>
   </tooltip-layer>
   <!-- /if -->
 </tooltip-root>
 
 <style>
-  tooltip-root > slot > :first-child {
+  tooltip-root > slot {
     display: none;
   }
 
